@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>BookReview</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">📚 BookReview</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h1>Resenhas</h1>
+
+    <a href="/resenhas/nova" class="btn btn-primary mb-3">
+        ➕ Nova Resenha
+    </a>
+
+
+    <div th:if="${#lists.isEmpty(resenhas)}" class="alert alert-info">
+        Nenhuma resenha publicada ainda.
+    </div>
+
+    <div class="row" th:each="resenha : ${resenhas}">
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${resenha.livro.titulo}">Título</h5>
+                    <h6 class="card-subtitle mb-2 text-muted"
+                        th:text="'Autor: ' + ${resenha.livro.autor}">
+                        Autor
+                    </h6>
+
+                    <p class="card-text" th:utext="${resenha.texto}"></p>
+
+                    <span class="badge bg-primary"
+                          th:text="'Nota: ' + ${resenha.nota}">
+                        Nota
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
